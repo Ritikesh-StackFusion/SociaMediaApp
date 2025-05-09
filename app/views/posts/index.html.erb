@@ -1,0 +1,40 @@
+<% if user_signed_in? %>
+  <%# <h3> welcome <i> <%= current_user.email %>
+
+  <p style="color: green"><%= notice %></p>
+
+  <% content_for :title, "Posts" %>
+
+  <%# <h1>Posts</h1> %>
+
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div id="posts">
+        <% @posts.each do |post| %>
+          <div class="mb-4">
+            <%= render 'post', post: post %> 
+            <hr />
+          </div>
+        <% end %>
+      </div>
+
+      <div class="text-center mt-3">
+  <%= link_to "New post", new_post_path, class: "btn btn-primary" %>
+</div>
+
+    </div>
+  </div>
+</div>
+
+  <%= link_to "New post", new_post_path %>
+
+<% else %>
+  
+  <%= link_to 'Sign in', new_user_session_path %>
+
+<% end %>
+
+
+

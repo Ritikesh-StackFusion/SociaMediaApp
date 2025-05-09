@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 fixed-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Brand (left side) -->
+    <%= link_to root_path, class: "navbar-brand d-flex align-items-center" do %>
+      <%= image_tag 'comment.png', alt: 'SociaMedia', class: 'me-2', height: '30' %>
+      <span>SociaMedia</span>
+    <% end %>
+
+    <!-- Navigation and User Info (right side) -->
+    <div class="d-flex align-items-center">
+      <ul class="navbar-nav flex-row">
+        <% if user_signed_in? %>
+          <li class="nav-item me-3">
+            <%= link_to 'Sign out', destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link text-white" %>
+          </li>
+        <% else %>
+          <li class="nav-item me-3">
+            <a class="nav-link text-white" href="/users/sign_in">Login</a>
+          </li>
+          <li class="nav-item me-3">
+            <a class="nav-link text-white" href="/users/sign_up">Signup</a>
+          </li>
+        <% end %>
+      </ul>
+
+      <% if user_signed_in? %>
+        <span class="text-white ms-2">👤 <%= current_user.email %></span>
+      <% end %>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content with Welcome -->
+<div class="container mt-5 pt-5">
+  
+</div>

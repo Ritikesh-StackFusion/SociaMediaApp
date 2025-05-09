@@ -1,0 +1,38 @@
+<%# <div id="<%= dom_id comment %>">
+  <%# <p>
+    <strong>User:</strong> %>
+    <%# <%= comment.user&.email %>  <!-- Safely access the user's email --> 
+  <%# </p> %>
+
+  <%# <% if comment.post %>  <!-- Check if the associated post exists --> 
+    <%# <p>
+      <strong>Post:</strong>
+      <h3>Title:</h3>
+      <%= comment.post.title %> <!-- Display the post title -->
+    <%#  </p> %>
+
+   <%#  <p>
+      <%= comment.post.body %> <!-- Display the post body -->
+    <%# </p> %> 
+
+   <%#  <% if comment.post.image.attached? %> 
+      <%# <%= image_tag comment.post.image, width: "300", height: "200"  %> 
+    <%# <% end %> 
+  <%# <% else %> 
+    <%# <p>No associated post found.</p>   %>
+  <%# <% end %>
+
+  # <%# <p>
+  #   <strong>Comment:</strong>
+  #   <%= comment.comment %>
+  <%# </p> %> 
+<%# </div>
+ %> 
+
+
+ <%= form_for [@post, @comment] do |f| %>
+  <%= f.label :comment, "Leave a comment" %>
+  <%= f.text_area :comment, rows: 4 %>
+
+  <%= f.submit "Create Comment" %>
+<% end %>
